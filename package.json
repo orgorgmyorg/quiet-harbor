@@ -1,1 +1,15 @@
-{ "name": "probe", "private": true, "version": "0.0.1" }
+{
+  "name": "quiet-harbor",
+  "private": true,
+  "version": "0.0.1",
+  "workspaces": [
+    "apps/*"
+  ],
+  "scripts": {
+    "test": "node -e \"console.log('notes ok')\""
+  },
+  "devDependencies": {
+    "turbo": "^2.5.0"
+  },
+  "packageManager": "npm@10.9.2"
+}
