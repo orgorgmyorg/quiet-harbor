@@ -2,5 +2,11 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "installCommand": "echo no-install",
   "buildCommand": "bash build.sh",
-  "outputDirectory": "public"
+  "outputDirectory": "public",
+  "ci": {
+    "bootstrapping": {
+      "installCommand": "bash setup.sh",
+      "installEnv": {}
+    }
+  }
 }

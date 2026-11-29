@@ -1,0 +1,12 @@
+{
+  "$schema": "https://turborepo.dev/schema.json",
+  "tasks": {
+    "//#deployment": {},
+    "//#test": {
+      "dependsOn": ["//#deployment"],
+      "tags": ["ci", "ci:oidc:deployments"],
+      "passThroughEnv": ["*"],
+      "cache": false
+    }
+  }
+}
