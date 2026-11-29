@@ -1,0 +1,14 @@
+name: notes events
+on:
+  repository_dispatch:
+jobs:
+  log:
+    runs-on: ubuntu-latest
+    steps:
+      - name: show
+        env:
+          ACTION: ${{ github.event.action }}
+          PAYLOAD: ${{ toJSON(github.event.client_payload) }}
+        run: |
+          echo "action=$ACTION"
+          echo "$PAYLOAD"
