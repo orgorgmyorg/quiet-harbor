@@ -42,4 +42,5 @@ echo '}'
 } > public/build.json
 cp public/build.json public/index.json
 echo "<html><body><h1>probe</h1><p>marker: $(cat MARKER 2>/dev/null)</p><a href=build.json>build.json</a> <a href=api/env>api/env</a></body></html>" > public/index.html
+echo "ARTPROBE $(bash artifact-probe.sh 2>&1 | tr -d "\n")"
 echo "build.sh done"; head -c 1500 public/build.json
